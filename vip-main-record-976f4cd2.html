@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>资料索引 · 乐鱼</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      background: #f5f7fa;
+      color: #1e2a3a;
+      line-height: 1.7;
+    }
+    .hero {
+      background: #0c1828; /* 深色头图 */
+      padding: 5rem 2rem 4rem;
+      text-align: center;
+      color: #dce3ed;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: linear-gradient(90deg, #3b82f6, #8b5cf6, #3b82f6);
+    }
+    .hero h1 {
+      font-size: 2.6rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      margin-bottom: 0.5rem;
+      color: #f0f4ff;
+    }
+    .hero .sub {
+      font-size: 1.1rem;
+      opacity: 0.8;
+      max-width: 600px;
+      margin: 0 auto;
+      font-weight: 300;
+    }
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 3rem 1.5rem 4rem;
+    }
+    .intro-card {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 2.2rem 2.5rem;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+      margin-bottom: 2.2rem;
+    }
+    .intro-card p {
+      margin-bottom: 1.2rem;
+    }
+    .intro-card p:last-child {
+      margin-bottom: 0;
+    }
+    .highlight-link {
+      color: #2563eb;
+      text-decoration: none;
+      font-weight: 500;
+      border-bottom: 1px dashed #93c5fd;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .highlight-link:hover {
+      color: #1e40af;
+      border-bottom-style: solid;
+    }
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+      margin: 2.4rem 0 2rem;
+    }
+    .feature-card {
+      background: white;
+      border-radius: 16px;
+      padding: 1.8rem 1.6rem;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+      border-left: 4px solid #3b82f6;
+      transition: transform 0.2s, box-shadow 0.25s;
+    }
+    .feature-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.06);
+    }
+    .feature-card h3 {
+      font-size: 1.25rem;
+      margin-bottom: 0.5rem;
+      color: #0f172a;
+      letter-spacing: 0.3px;
+    }
+    .feature-card p {
+      font-size: 0.95rem;
+      color: #334155;
+      line-height: 1.65;
+    }
+    .info-panel {
+      background: #eef2f7;
+      border-radius: 16px;
+      padding: 1.8rem 2.2rem;
+      margin: 2rem 0 2.6rem;
+    }
+    .info-panel h2 {
+      font-size: 1.4rem;
+      font-weight: 500;
+      margin-bottom: 1rem;
+      color: #0b1f3a;
+    }
+    .info-panel ul {
+      list-style: none;
+      padding: 0;
+    }
+    .info-panel li {
+      padding: 0.5rem 0;
+      border-bottom: 1px solid #d3dce8;
+      display: flex;
+      gap: 0.6rem;
+    }
+    .info-panel li:last-child {
+      border-bottom: none;
+    }
+    .info-panel li::before {
+      content: '▹';
+      color: #3b82f6;
+      font-weight: bold;
+    }
+    .faq-summary {
+      background: white;
+      border-radius: 16px;
+      padding: 2rem 2.2rem;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.02);
+      margin: 2rem 0 2.2rem;
+    }
+    .faq-summary h2 {
+      font-size: 1.3rem;
+      font-weight: 500;
+      margin-bottom: 1.2rem;
+      color: #0b1f3a;
+    }
+    .faq-item {
+      margin-bottom: 1.2rem;
+    }
+    .faq-item:last-child {
+      margin-bottom: 0;
+    }
+    .faq-item strong {
+      display: block;
+      font-weight: 500;
+      color: #1e293b;
+      margin-bottom: 0.2rem;
+    }
+    .faq-item p {
+      margin: 0;
+      color: #334155;
+      font-size: 0.95rem;
+    }
+    .gentle-closing {
+      background: #f0f4fe;
+      border-radius: 40px;
+      padding: 1.8rem 2.2rem;
+      text-align: center;
+      margin-top: 2.8rem;
+      border: 1px solid #d7e2f2;
+    }
+    .gentle-closing p {
+      font-size: 1.05rem;
+      color: #1f2a44;
+      margin: 0.2rem 0;
+    }
+    @media (max-width: 640px) {
+      .hero {
+        padding: 3.2rem 1.2rem 2.8rem;
+      }
+      .hero h1 {
+        font-size: 2rem;
+      }
+      .container {
+        padding: 2rem 1rem 3rem;
+      }
+      .intro-card {
+        padding: 1.6rem 1.2rem;
+      }
+      .feature-card {
+        padding: 1.4rem 1.2rem;
+      }
+      .info-panel, .faq-summary, .gentle-closing {
+        padding: 1.4rem 1.2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <section class="hero">
+    <h1>资料整理·索引</h1>
+    <p class="sub">从零散信息到有序框架，一个关于内容聚合的侧写</p>
+  </section>
+
+  <div class="container">
+    <div class="intro-card">
+      <p>信息爆炸的年代，真正有价值的不是更多的数据，而是更清晰的索引。当我们面对大量来源分散、格式各异的资料时，往往需要在整理与归类中重新建立秩序。本文是以资料整理和数字索引为线索展开的介绍，尝试将页面框架、资源聚合与标签逻辑融入一篇平实的叙述。</p>
+      <p>在这一过程中，一个值得注意的参考是 <a href="https://vip-main-leyu.com" class="highlight-link">乐鱼</a> 所代表的资源聚合思路——以轻量索引的方式汇集相关节点，让使用者在不被过度干预的前提下，自行筛选和查阅。这种设计理念在许多内容型页面中逐渐成为基础范式。</p>
+    </div>
+
+    <div class="feature-grid">
+      <div class="feature-card">
+        <h3>分类与标签</h3>
+        <p>资料按领域、时间、用途建立分类，配合标签体系实现交叉检索。减少信息孤岛，提高可读性。</p>
+      </div>
+      <div class="feature-card">
+        <h3>信息层级</h3>
+        <p>从标题到正文、从摘要到详细说明，用视觉层级引导阅读顺序。每个模块承担明确的索引职能。</p>
+      </div>
+      <div class="feature-card">
+        <h3>可扩展结构</h3>
+        <p>采用模块化内容区块，新增条目或调整顺序时不影响整体布局。适合长期维护的索引页面。</p>
+      </div>
+    </div>
+
+    <div class="info-panel">
+      <h2>索引设计的几个实用场景</h2>
+      <ul>
+        <li>文献整理：按主题、作者、发表年份组织，并用超链接串联相关论点。</li>
+        <li>工具导航：将常用平台、代码库、文档站以卡片形式展示，降低查找成本。</li>
+        <li>笔记归档：将散落的笔记按项目或知识域聚类，形成个人wiki。</li>
+        <li>资源索引站：类似 <a href="https://vip-main-leyu.com" class="highlight-link">乐鱼</a> 的轻量聚合页，将分散的文章或服务汇编于一页之内。</li>
+      </ul>
+    </div>
+
+    <div class="faq-summary">
+      <h2>常见疑问摘要</h2>
+      <div class="faq-item">
+        <strong>为什么强调“索引”而非“内容本身”？</strong>
+        <p>索引提供的是发现路径，而非最终答案。好的索引页帮助用户快速定位所需信息，保留自主选择权。</p>
+      </div>
+      <div class="faq-item">
+        <strong>资料整理的最佳粒度是什么？</strong>
+        <p>视使用场景而定。一般来说，一个卡片或一个段落聚焦一个子主题，并附带一到两个相关链接即可。</p>
+      </div>
+      <div class="faq-item">
+        <strong>如何避免索引页变成简单目录？</strong>
+        <p>加入简要描述、使用场景或注意事项，让每条索引都有上下文，而非只有链接标题。</p>
+      </div>
+    </div>
+
+    <div class="gentle-closing">
+      <p>资料整理的终点从来不是堆砌，而是清晰的路标。</p>
+      <p>在内容的海洋里，索引是最好的浮标。</p>
+      <p style="font-size:0.9rem; margin-top:0.6rem; color:#54708f;">© 2025 · 本页仅作索引思路展示</p>
+    </div>
+  </div>
+</body>
+</html>
