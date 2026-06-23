@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes">
+  <title>乐鱼 · 稳定访问说明页</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      background: #f5f9fc;
+      color: #1f2e3c;
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .page {
+      max-width: 1024px;
+      margin: 0 auto;
+      padding: 1.5rem 1.2rem;
+      width: 100%;
+      flex: 1;
+    }
+
+    /* 主视觉 – 网格卡片风格 */
+    .hero-card {
+      background: linear-gradient(145deg, #eaf4ed 0%, #d6e8e2 100%);
+      border-radius: 2.5rem 2.5rem 1.5rem 1.5rem;
+      padding: 2.5rem 2rem;
+      margin-bottom: 2.2rem;
+      box-shadow: 0 12px 28px -6px rgba(32, 77, 77, 0.15);
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      border: 1px solid rgba(48, 120, 110, 0.12);
+    }
+    .hero-card h1 {
+      font-size: 2.2rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: #0e3c35;
+      line-height: 1.2;
+    }
+    .hero-card h1 small {
+      font-size: 1rem;
+      font-weight: 400;
+      color: #3d6b62;
+      display: block;
+      margin-top: 0.2rem;
+      letter-spacing: 0.3px;
+    }
+    .hero-card p {
+      font-size: 1.05rem;
+      max-width: 85%;
+      color: #1f4a42;
+      background: rgba(255,255,255,0.4);
+      padding: 0.6rem 1rem 0.6rem 1.2rem;
+      border-radius: 60px;
+      backdrop-filter: blur(1px);
+      border-left: 4px solid #1e7b6b;
+    }
+
+    /* 网格卡片区 —— 用途 / 适合人群混排 */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem;
+      margin: 2.2rem 0 2rem;
+    }
+    .card {
+      background: white;
+      border-radius: 1.8rem;
+      padding: 1.6rem 1.4rem 1.8rem;
+      box-shadow: 0 6px 16px rgba(0, 40, 40, 0.05);
+      transition: all 0.18s ease;
+      border: 1px solid #ddebe6;
+      display: flex;
+      flex-direction: column;
+    }
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 26px -8px rgba(47, 107, 95, 0.18);
+      border-color: #63b3a2;
+    }
+    .card-icon {
+      width: 40px;
+      height: 40px;
+      background: #deefe9;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 0.9rem;
+      font-size: 1.4rem;
+      color: #166355;
+    }
+    .card h3 {
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+      color: #103f38;
+    }
+    .card p {
+      font-size: 0.95rem;
+      color: #2d4f48;
+      flex: 1;
+    }
+    .card .tag {
+      margin-top: 1rem;
+      font-size: 0.78rem;
+      background: #e3f1ec;
+      color: #0f5649;
+      padding: 0.2rem 0.8rem;
+      border-radius: 40px;
+      display: inline-block;
+      align-self: flex-start;
+    }
+
+    /* 自然链接段落 — 稳定入口说明 */
+    .link-block {
+      background: #ffffffdd;
+      backdrop-filter: blur(2px);
+      padding: 1.6rem 1.8rem;
+      border-radius: 2rem;
+      margin: 1.8rem 0;
+      border: 1px solid #bdd6cf;
+      box-shadow: 0 4px 14px rgba(36, 87, 78, 0.06);
+    }
+    .link-block p {
+      font-size: 1rem;
+      color: #1b3f39;
+      margin-bottom: 0.7rem;
+    }
+    .link-block a {
+      color: #0b6f5e;
+      text-decoration: none;
+      font-weight: 600;
+      border-bottom: 2px solid transparent;
+      transition: border-color 0.15s;
+    }
+    .link-block a:hover {
+      border-bottom-color: #1c9b84;
+    }
+
+    /* FAQ 摘要（紧凑型）*/
+    .faq-mini {
+      background: #e7f2ee;
+      border-radius: 2rem;
+      padding: 1.6rem 1.8rem;
+      margin-bottom: 2.4rem;
+      border-left: 6px solid #0d7a66;
+    }
+    .faq-mini h2 {
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: #09443b;
+      margin-bottom: 0.8rem;
+    }
+    .faq-item {
+      display: flex;
+      align-items: baseline;
+      gap: 0.6rem;
+      margin-bottom: 0.5rem;
+    }
+    .faq-item strong {
+      font-weight: 600;
+      color: #0c564a;
+      min-width: 5.2rem;
+    }
+    .faq-item span {
+      color: #1f423c;
+    }
+
+    /* 提示/脚注 */
+    .notice {
+      font-size: 0.88rem;
+      background: #d1e3dd;
+      padding: 0.6rem 1.4rem;
+      border-radius: 60px;
+      color: #12463d;
+      text-align: center;
+      margin: 2rem 0 1rem;
+      display: inline-block;
+      max-width: 100%;
+    }
+    .footer-note {
+      margin-top: 1.2rem;
+      font-size: 0.82rem;
+      color: #44635c;
+      border-top: 1px solid #bad1c9;
+      padding-top: 1.4rem;
+      text-align: center;
+    }
+
+    /* 响应式微调 */
+    @media (max-width: 600px) {
+      .page { padding: 1rem 0.9rem; }
+      .hero-card { padding: 1.8rem 1.2rem; border-radius: 2rem; }
+      .hero-card h1 { font-size: 1.7rem; }
+      .hero-card p { max-width: 100%; font-size: 0.95rem; }
+      .card-grid { gap: 1rem; }
+      .card { padding: 1.3rem; border-radius: 1.4rem; }
+      .link-block { padding: 1.2rem 1rem; }
+      .faq-mini { padding: 1.2rem 1rem; }
+      .faq-item { flex-wrap: wrap; gap: 0.2rem; }
+      .faq-item strong { min-width: auto; }
+    }
+    @media (min-width: 800px) {
+      .hero-card h1 { font-size: 2.8rem; }
+      .card-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <!-- 主视觉：hero 卡片 -->
+  <div class="hero-card">
+    <h1>
+      乐鱼
+      <small>稳定 · 直接 · 清晰</small>
+    </h1>
+    <p>一份整理好的用途说明 · 从这里了解更顺畅</p>
+  </div>
+
+  <!-- 信息卡片：用途 & 适合人群混排 -->
+  <div class="card-grid">
+    <div class="card">
+      <div class="card-icon">📌</div>
+      <h3>用途一瞥</h3>
+      <p>提供内容浏览、资讯获取及常用导航，适合日常快速了解相关动态。</p>
+      <span class="tag">信息参考</span>
+    </div>
+    <div class="card">
+      <div class="card-icon">🧭</div>
+      <h3>稳定入口参考</h3>
+      <p>通过固定域名直达，避免频繁搜索或中间跳转，节省时间。</p>
+      <span class="tag">直达</span>
+    </div>
+    <div class="card">
+      <div class="card-icon">👥</div>
+      <h3>适合人群</h3>
+      <p>常访问者、需固定页面的用户、希望减少额外步骤的访客。</p>
+      <span class="tag">通用</span>
+    </div>
+    <div class="card">
+      <div class="card-icon">⚙️</div>
+      <h3>页面特点</h3>
+      <p>结构轻量，加载快，无多余干扰，聚焦核心说明。</p>
+      <span class="tag">轻量化</span>
+    </div>
+    <div class="card">
+      <div class="card-icon">🔒</div>
+      <h3>访问提示</h3>
+      <p>建议使用主流浏览器，保持网络通畅，无需额外配置。</p>
+      <span class="tag">通用建议</span>
+    </div>
+    <div class="card">
+      <div class="card-icon">🌐</div>
+      <h3>移动友好</h3>
+      <p>自适应布局，手机、平板、桌面均可获得一致体验。</p>
+      <span class="tag">响应式</span>
+    </div>
+  </div>
+
+  <!-- 自然链接段落（稳定入口说明）-->
+  <div class="link-block">
+    <p>若你正在寻找一个长期可用的访问地址，可以将 <a href="https://vip-official-leyu.com">乐鱼</a> 加入书签。该域名作为固定入口，免去每次重新查找的耗时，适合习惯直接访问的用户。</p>
+    <p>页面内容保持简洁，主要围绕站点用途与常见疑问整理，方便初次使用者快速了解。</p>
+  </div>
+
+  <!-- FAQ 迷你摘要（差异化结构）-->
+  <div class="faq-mini">
+    <h2>常见疑问 · 摘要</h2>
+    <div class="faq-item">
+      <strong>页面用途？</strong>
+      <span>信息展示、导航参考，非交互平台。</span>
+    </div>
+    <div class="faq-item">
+      <strong>如何获取最新？</strong>
+      <span>直接使用此地址，无需额外搜索。</span>
+    </div>
+    <div class="faq-item">
+      <strong>适合哪些人？</strong>
+      <span>日常浏览、固定入口需求者。</span>
+    </div>
+    <div class="faq-item">
+      <strong>是否收费？</strong>
+      <span>无任何收费，纯浏览性质。</span>
+    </div>
+  </div>
+
+  <!-- 提示与版权说明（自然收束）-->
+  <div style="display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0.8rem;">
+    <div class="notice">💡 本页为说明页，内容仅供参考</div>
+  </div>
+  <div class="footer-note">
+    乐鱼 · 信息卡片式说明 &nbsp;|&nbsp; 更新于近期 &nbsp;|&nbsp; 建议使用 HTTPS 访问
+  </div>
+
+</div>
+</body>
+</html>
